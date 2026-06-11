@@ -1,4 +1,5 @@
-ARG ROS_DISTRO=humble
+ARG ROS_DISTRO=jazzy
+
 FROM ros:${ROS_DISTRO}-ros-core AS deps
 
 # Install system dependencies early for better caching

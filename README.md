@@ -59,6 +59,21 @@ Run the docker container. If you want to use CUDA, you have to install the [NVID
 docker run -it --rm --gpus all yolo_ros
 ```
 
+### Different DDS
+
+If, for some reason, you're running CycloneDDS and want your Docker container to talk with your host, you need to provide some more information.
+
+First, add some `-e`, some `-v` and `--network host` to the run command:
+```
+docker run -v <path_to_your_dds_xml>:/root/default.xml -e CYCLONEDDS_URI=/root/default.xml -e RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION -it --rm --gpus all --network host yolo_ros
+```
+
+Then, once inside, you need to install CycloneDDS:
+```
+sudo apt update
+sudo apt install ros-jazzy-rmw-cyclonedds-cpp
+```
+
 ## Models
 
 The compatible models for yolo_ros are the following:
