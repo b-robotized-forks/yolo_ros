@@ -544,11 +544,14 @@ class Detect3DNode(LifecycleNode):
             )
             mask = np.zeros(depth_image.shape[:2], dtype=np.uint8)
             cv2.fillPoly(mask, [np.array(mask_array, dtype=np.int32)], 255)
-            roi = cv2.bitwise_and(depth_image, depth_image, mask=mask)
+            # roi = cv2.bitwise_and(depth_image, depth_image, mask=mask)
 
             # Get pixel coordinates for spatial weighting
             y_coords, x_coords = np.where(mask > 0)
             pixel_coords = np.column_stack([x_coords, y_coords])
+
+            # Depth values ONLY at the masked pixels, aligned 1:1 with pixel_coords
+            roi = depth_image[y_coords, x_coords]
 
         else:
             # Crop depth image by the 2D BB
